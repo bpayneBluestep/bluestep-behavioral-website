@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowRight, MagnifyingGlass, Sparkle } from '@phosphor-icons/react'
 import { Container, useTitle } from '../ui'
 import { HELP_AREAS, helpPath, type HelpArea } from '../data/help'
 import { useNoIndex } from './slate/guide'
@@ -147,6 +147,22 @@ export default function Help() {
       </section>
 
       <Container className="py-14 md:py-20">
+        <Link
+          to="/help/updates"
+          className="card group mb-14 flex items-center gap-4 p-6 transition hover:border-accent/50"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+            <Sparkle size={22} weight="duotone" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-semibold tracking-tight text-ink">What's new in BlueStep</span>
+            <span className="mt-1 block text-sm text-muted">
+              Every update we roll out, from new features to small fixes, and how to use it.
+            </span>
+          </span>
+          <ArrowRight size={18} weight="bold" className="shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
+        </Link>
+
         <p className="kicker mb-5">Available now</p>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {live.map((a) => (
