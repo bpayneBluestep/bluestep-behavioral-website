@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, CaretLeft, Sparkle, Wrench, TrendUp } from '@phosphor-icons/react'
+import { ArrowRight, CaretDown, CaretLeft, Sparkle, Wrench, TrendUp } from '@phosphor-icons/react'
 import { Container, asset, useTitle } from '../ui'
 import { useNoIndex } from './slate/guide'
 import { NStep, NSteps } from './help/kit'
@@ -23,6 +23,13 @@ type Update = {
   images: { src: string; w: number; h: number; alt: string }[]
   guide: string
 }
+
+// Show this many at first and per "Load more". The feed is one small JSON file, so
+// the cost being saved is rendering (and the screenshots, which load only when an
+// update is opened), not the download.
+const PAGE = 20
+// A summary longer than this is clamped until the update is opened.
+const LONG_SUMMARY = 240
 
 const TYPE_LABEL: Record<UpdateType, string> = { feature: 'New feature', improvement: 'Improvement', fix: 'Fix' }
 const TYPE_FILTER: { id: 'all' | UpdateType; label: string }[] = [
@@ -55,7 +62,12 @@ function TypeBadge({ type }: { type: UpdateType }) {
   )
 }
 
-function UpdateCard({ u }: { u: Update }) {
+function UpdateCard({ u, defaultOpen = false }: { u: Update; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
+  const hasDetails = u.steps.length > 0 || u.images.length > 0 || !!u.guide
+  const longSummary = u.summary.length > LONG_SUMMARY
+  const canOpen = hasDetails || longSummary
+  const panelId = `${u.key}-details`
   return (
     <article id={u.key} className="card scroll-mt-24 p-6 md:p-8">
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -68,42 +80,68 @@ function UpdateCard({ u }: { u: Update }) {
         <span className="ml-auto text-[13px] text-faint">{fmtDay(u.date)}</span>
       </div>
       <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink md:text-2xl">{u.title}</h3>
-      {u.summary && <p className="prose-body mt-3 max-w-[68ch] whitespace-pre-line">{u.summary}</p>}
+      {u.summary && (
+        <p className={`prose-body mt-3 max-w-[68ch] whitespace-pre-line ${!open && longSummary ? 'line-clamp-3' : ''}`}>
+          {u.summary}
+        </p>
+      )}
 
-      {u.steps.length > 0 && (
-        <div className="mt-5">
-          <p className="text-sm font-semibold text-ink">How to use it</p>
-          <NSteps>
-            {u.steps.map((s, i) => (
-              <NStep key={i} n={i + 1}>
-                <span className="text-muted">{s}</span>
-              </NStep>
-            ))}
-          </NSteps>
+      {open && hasDetails && (
+        <div id={panelId}>
+          {u.steps.length > 0 && (
+            <div className="mt-5">
+              <p className="text-sm font-semibold text-ink">How to use it</p>
+              <NSteps>
+                {u.steps.map((s, i) => (
+                  <NStep key={i} n={i + 1}>
+                    <span className="text-muted">{s}</span>
+                  </NStep>
+                ))}
+              </NSteps>
+            </div>
+          )}
+
+          {u.images.map((im) => (
+            <figure key={im.src} className="my-5">
+              <a
+                href={asset(im.src)}
+                target="_blank"
+                rel="noreferrer"
+                className="block max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-[0_6px_22px_rgba(15,40,70,0.10)]"
+              >
+                <img
+                  src={asset(im.src)}
+                  alt={im.alt}
+                  width={im.w || undefined}
+                  height={im.h || undefined}
+                  loading="lazy"
+                  className="block h-auto max-w-full"
+                />
+              </a>
+              {im.alt && <figcaption className="mt-2 max-w-[70ch] text-sm text-muted">{im.alt}</figcaption>}
+            </figure>
+          ))}
+
+          {u.guide && (
+            <Link to={u.guide} className="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+              Read the full guide
+              <ArrowRight size={14} weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          )}
         </div>
       )}
 
-      {u.images.map((im) => (
-        <figure key={im.src} className="my-5">
-          <a href={asset(im.src)} target="_blank" rel="noreferrer" className="block max-w-full overflow-hidden rounded-xl border border-line bg-white shadow-[0_6px_22px_rgba(15,40,70,0.10)]">
-            <img
-              src={asset(im.src)}
-              alt={im.alt}
-              width={im.w || undefined}
-              height={im.h || undefined}
-              loading="lazy"
-              className="block h-auto max-w-full"
-            />
-          </a>
-          {im.alt && <figcaption className="mt-2 max-w-[70ch] text-sm text-muted">{im.alt}</figcaption>}
-        </figure>
-      ))}
-
-      {u.guide && (
-        <Link to={u.guide} className="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-          Read the full guide
-          <ArrowRight size={14} weight="bold" className="transition-transform group-hover:translate-x-0.5" />
-        </Link>
+      {canOpen && (
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls={hasDetails ? panelId : undefined}
+          className="mt-4 flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+        >
+          {open ? 'Show less' : u.steps.length ? 'Read more and how to use it' : 'Read more'}
+          <CaretDown size={14} weight="bold" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
       )}
     </article>
   )
@@ -116,6 +154,9 @@ export default function UpdatesGuide() {
   const [failed, setFailed] = useState(false)
   const [type, setType] = useState<'all' | UpdateType>('all')
   const [module, setModule] = useState('')
+  const [visible, setVisible] = useState(PAGE)
+  // An update named in the link (#key) opens expanded, even if it sits past the first page.
+  const [linked] = useState(() => (/^#[\w.~-]+$/.test(location.hash) ? location.hash.slice(1) : ''))
 
   useEffect(() => {
     let live = true
@@ -134,11 +175,14 @@ export default function UpdatesGuide() {
 
   // Land on the update named in the link once the list has rendered.
   useEffect(() => {
-    if (updates && /^#[\w.~-]+$/.test(location.hash)) {
-      const t = document.getElementById(location.hash.slice(1))
-      if (t) setTimeout(() => t.scrollIntoView(), 60)
-    }
-  }, [updates])
+    if (!updates || !linked) return
+    const i = updates.findIndex((u) => u.key === linked)
+    if (i >= PAGE) setVisible(Math.ceil((i + 1) / PAGE) * PAGE)
+    setTimeout(() => document.getElementById(linked)?.scrollIntoView(), 80)
+  }, [updates, linked])
+
+  // A new filter starts again from the first page.
+  useEffect(() => setVisible(PAGE), [type, module])
 
   const modules = useMemo(
     () => Array.from(new Set((updates ?? []).flatMap((u) => u.modules))).sort((a, b) => a.localeCompare(b)),
@@ -150,14 +194,14 @@ export default function UpdatesGuide() {
   )
   const byMonth = useMemo(() => {
     const groups: { month: string; items: Update[] }[] = []
-    for (const u of shown) {
+    for (const u of shown.slice(0, visible)) {
       const m = fmtMonth(u.date)
       const last = groups[groups.length - 1]
       if (last && last.month === m) last.items.push(u)
       else groups.push({ month: m, items: [u] })
     }
     return groups
-  }, [shown])
+  }, [shown, visible])
 
   return (
     <>
@@ -227,11 +271,25 @@ export default function UpdatesGuide() {
                 <h2 className="kicker mb-5">{g.month}</h2>
                 <div className="grid gap-5">
                   {g.items.map((u) => (
-                    <UpdateCard key={u.key} u={u} />
+                    <UpdateCard key={u.key} u={u} defaultOpen={u.key === linked} />
                   ))}
                 </div>
               </section>
             ))
+          )}
+          {!failed && shown.length > visible && (
+            <div className="flex flex-col items-center gap-2 pb-4">
+              <button
+                type="button"
+                onClick={() => setVisible((v) => v + PAGE)}
+                className="rounded-full border border-line bg-surface px-6 py-2.5 text-sm font-medium text-ink transition hover:border-accent/50"
+              >
+                Load {Math.min(PAGE, shown.length - visible)} more
+              </button>
+              <p className="text-[13px] text-faint">
+                Showing {visible} of {shown.length}
+              </p>
+            </div>
           )}
         </div>
 
