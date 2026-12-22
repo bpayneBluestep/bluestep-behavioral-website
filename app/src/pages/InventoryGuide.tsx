@@ -12,6 +12,8 @@ const TOC: TocGroup[] = [
     items: [
       { id: 'list', label: 'Read the inventory list' },
       { id: 'add', label: 'Add an item' },
+      { id: 'blueiq', label: 'Add items with BlueIQ' },
+      { id: 'photos', label: 'Add or see a photo' },
       { id: 'edit', label: 'Change an item' },
       { id: 'remove', label: 'Remove an item' },
       { id: 'put-back', label: 'See removed items and put one back' },
@@ -41,6 +43,7 @@ const PATHS: GuidePath[] = [
     title: 'A client is arriving',
     links: [
       ['add', 'Add their belongings'],
+      ['blueiq', 'Add them from photos with BlueIQ'],
       ['print', 'Print the list'],
     ],
   },
@@ -119,8 +122,8 @@ export default function InventoryGuide() {
       >
         <Shot
           src="list"
-          w={1178}
-          h={566}
+          w={1186}
+          h={563}
           alt="A client's inventory with the add form at the top and five items in the table"
           caption="Buttons you don't have access to don't appear, so your page may show fewer."
         />
@@ -129,16 +132,18 @@ export default function InventoryGuide() {
             The top row is where you <To id="add">add an item</To>.
           </NStep>
           <NStep n={2}>
-            Type in <U>Search</U> to find an item.
+            Pick a type to see only that kind of item, like Shoes.
           </NStep>
           <NStep n={3}>
-            Pick a <U>Type</U> to see only that kind of item, like Shoes.
-          </NStep>
-          <NStep n={4}>
             Tick <U>Show removed items</U> to include what the client no longer has.
           </NStep>
+          <NStep n={4}>
+            Type in <U>Search</U> to find an item.
+          </NStep>
           <NStep n={5}>
-            Use <U>Edit</U>, <U>Remove</U> and <U>Delete</U> to work on one item.
+            Work on one item with its icons. From left to right: see its photo, <To id="edit">edit</To> (pencil),{' '}
+            <To id="remove">remove</To> (circle with a line) and <To id="delete">delete</To> (trash can). Hold your mouse over an
+            icon to see its name.
           </NStep>
         </NSteps>
         <Tip title="Tip.">Click a column heading, like Date added, to sort by it.</Tip>
@@ -153,10 +158,10 @@ export default function InventoryGuide() {
       >
         <Shot
           src="add"
-          w={1170}
-          h={136}
+          w={1186}
+          h={141}
           alt="The add form filled in for three pairs of jeans"
-          caption="Only the description is optional."
+          caption="The description and photo are optional."
         />
         <NSteps>
           <NStep n={1}>
@@ -175,13 +180,109 @@ export default function InventoryGuide() {
             Check <U>Date added</U>. It starts on today. You can pick an earlier day, but not a future one.
           </NStep>
           <NStep n={6}>
+            Add a <To id="photos">photo</To> if you have one. Click <U>Add photo</U>, or drag it onto the box.
+          </NStep>
+          <NStep n={7}>
             Click <U>Add item</U>, or press Enter. It's saved straight away, with your name as the person who added it.
           </NStep>
         </NSteps>
+        <p>
+          Have a lot to add? <To id="blueiq">BlueIQ can do it from photos</To>.
+        </p>
         <Tip title="Adding a whole suitcase?">
           The type and date stay filled in after each item. Do all the shirts, then all the socks, and you'll only type the parts
           that change.
         </Tip>
+      </Flow>
+
+      <Flow
+        id="blueiq"
+        eyebrow="A client's belongings"
+        title="Add items with BlueIQ"
+        lede="Take a photo of each belonging and let BlueIQ write the list. It names each item, describes it and picks its type."
+        who={<Who roles={['Author', 'Editor']}>Also needs BlueIQ Inventory set to Yes</Who>}
+      >
+        <Shot
+          src="blueiq-button"
+          w={1186}
+          h={84}
+          alt="The Add inventory with BlueIQ button beside Print"
+          caption="The button is at the top of the client's inventory, beside Print."
+        />
+        <NSteps>
+          <NStep n={1}>
+            Click <U>Add inventory with BlueIQ</U>.
+          </NStep>
+        </NSteps>
+        <Shot
+          src="blueiq-photos"
+          w={1048}
+          h={455}
+          alt="Six photos ready to add, with the drop area above them"
+          caption="Up to 20 photos at a time. Click the X on a photo to take it off."
+        />
+        <NSteps>
+          <NStep n={2}>
+            Drag your photos anywhere on the screen, or click the box to choose them. Put one item in each photo.
+          </NStep>
+          <NStep n={3}>
+            Click <U>Add items</U>. Twenty photos take about half a minute.
+          </NStep>
+        </NSteps>
+        <Shot
+          src="blueiq-done"
+          w={1048}
+          h={378}
+          alt="Six items added, each with the name and type BlueIQ gave it"
+          caption="Each photo is now an item on the list, with its photo attached."
+        />
+        <NSteps>
+          <NStep n={4}>Check the names and types.</NStep>
+          <NStep n={5}>
+            Click <U>Done</U>. To fix anything, <To id="edit">change the item</To> like any other.
+          </NStep>
+        </NSteps>
+        <Note title="Always check BlueIQ's work.">
+          It can get a name, count or type wrong. If it can't tell what something is, it adds it as “Unidentified item” so you can
+          name it.
+        </Note>
+        <Tip title="Can I keep working?">
+          Yes. You can close the box while BlueIQ works, but stay on the client's inventory page until it's finished.
+        </Tip>
+        <p>
+          Photos use your facility's BlueIQ credits and show on the BlueIQ Usage report as BlueIQ Inventory.
+        </p>
+      </Flow>
+
+      <Flow
+        id="photos"
+        eyebrow="A client's belongings"
+        title="Add or see a photo"
+        lede="Any item can have one photo. It opens only when you ask for it, so the list stays quick."
+        who={<Who roles={['Reader', 'Author', 'Editor']}>Adding a photo needs Author or Editor</Who>}
+      >
+        <Shot
+          src="photo"
+          w={1048}
+          h={626}
+          alt="The photo of a pair of wool socks, opened from the list"
+          caption="Click the blue picture icon on an item to open its photo."
+        />
+        <ul>
+          <li>
+            <b>See a photo:</b> click the picture icon on the item's row. A gray icon means there's no photo.
+          </li>
+          <li>
+            <b>Add one to a new item:</b> drag the photo onto the add box, or click <U>Add photo</U>, before you click Add item.
+          </li>
+          <li>
+            <b>Add one later:</b> click the pencil on the item, then <U>Add photo</U>, and save. If it already has one,{' '}
+            <U>Replace</U> swaps it and the X takes it off.
+          </li>
+        </ul>
+        <Note title="iPhone photos.">
+          Some computers can't open iPhone photos saved as HEIC. Add them from the phone, or save them as JPG first.
+        </Note>
       </Flow>
 
       <Flow
@@ -194,9 +295,9 @@ export default function InventoryGuide() {
         <Shot
           src="edit"
           w={1048}
-          h={252}
+          h={291}
           alt="The Edit item popup for running shoes"
-          caption="Click Edit on the item's row to open this."
+          caption="Click the pencil on the item's row to open this."
         />
         <NSteps>
           <NStep n={1}>Change what needs changing.</NStep>
@@ -225,9 +326,9 @@ export default function InventoryGuide() {
         <Shot
           src="remove"
           w={1048}
-          h={252}
+          h={247}
           alt="The Remove item popup, removing two of six T-shirts because they were sent home"
-          caption="Click Remove on the item's row. Here, two of six T-shirts are going home."
+          caption="Click the circle with a line on the item's row. Here, two of six T-shirts are going home."
         />
         <NSteps>
           <NStep n={1}>
@@ -261,8 +362,8 @@ export default function InventoryGuide() {
       >
         <Shot
           src="removed"
-          w={1178}
-          h={699}
+          w={1186}
+          h={675}
           alt="The inventory list with removed items shown, including two T-shirts sent home"
           caption="With Show removed items ticked, three more columns appear: Removed, Date removed and Removed by."
         />
@@ -271,7 +372,7 @@ export default function InventoryGuide() {
             Tick <U>Show removed items</U>.
           </NStep>
           <NStep n={2}>
-            If the item came back, click <U>Put back</U> on its row. It returns to the current list.
+            If the item came back, click the curved arrow, <U>Put back</U>, on its row. It returns to the current list.
           </NStep>
         </NSteps>
         <p>
@@ -296,7 +397,7 @@ export default function InventoryGuide() {
         />
         <NSteps>
           <NStep n={1}>
-            Click <U>Delete</U> on the item's row, then <U>Delete item</U> to confirm.
+            Click the trash can on the item's row, then <U>Delete item</U> to confirm.
           </NStep>
         </NSteps>
         <Note title="Delete can't be undone here.">
@@ -342,11 +443,11 @@ export default function InventoryGuide() {
         <p>The report opens empty. Search, or pick a type, and the matching items appear.</p>
         <Shot
           src="all-results"
-          w={733}
-          h={350}
+          w={1186}
+          h={385}
           narrow
-          alt="All Inventory showing two jackets belonging to two clients"
-          caption="Searching for jacket finds both, because their type is Coats & Jackets."
+          alt="All Inventory showing three coats and jackets belonging to three clients"
+          caption="Searching for jacket finds all three, because their type is Coats & Jackets."
         />
         <NSteps>
           <NStep n={1}>
@@ -363,6 +464,7 @@ export default function InventoryGuide() {
             <U>Print</U> prints what you found.
           </NStep>
         </NSteps>
+        <p>A blue picture icon at the end of a row means the item has a photo. Click it to check it's the right one.</p>
         <Note title="What's included.">
           Only current clients and the items they have now. Removed items and discharged clients don't appear. A search shows up to
           500 items and tells you if there are more.
@@ -419,7 +521,7 @@ export default function InventoryGuide() {
         id="access"
         eyebrow="Setup"
         title="Give staff access"
-        lede="Two settings on each staff role control inventory: one for clients' own lists, and one for the All Inventory report."
+        lede="Three settings on each staff role control inventory: clients' own lists, adding items with BlueIQ, and the All Inventory report."
         who={<Who roles={['BlueStep administrator']}>Needs Manages Users or Setup/Settings Access</Who>}
       >
         <p>
@@ -428,10 +530,18 @@ export default function InventoryGuide() {
         <Shot
           src="role-inventory"
           w={860}
-          h={170}
+          h={128}
           narrow
           alt="The Inventory setting on a role, set to Author Access"
           caption="Inventory is in the Client Information section."
+        />
+        <Shot
+          src="role-blueiq"
+          w={860}
+          h={128}
+          narrow
+          alt="The BlueIQ Inventory setting on a role, set to Yes"
+          caption="BlueIQ Inventory is in the BlueIQ section."
         />
         <Shot
           src="role-report"
@@ -445,6 +555,10 @@ export default function InventoryGuide() {
             Set <U>Inventory</U> to No Access, Reader, Author or Editor.
           </NStep>
           <NStep n={2}>
+            Set <U>BlueIQ Inventory</U> to Yes if this role should add items from photos. It starts on No, and only works with
+            Author or Editor in step 1.
+          </NStep>
+          <NStep n={3}>
             Tick <U>All Inventory</U> if this role should search every client's items. Then click <U>Save</U>.
           </NStep>
         </NSteps>
@@ -460,6 +574,10 @@ export default function InventoryGuide() {
           <tr>
             <th scope="row">Add, edit, remove and put back items</th>
             <td>Inventory: Author or Editor</td>
+          </tr>
+          <tr>
+            <th scope="row">Add items with BlueIQ</th>
+            <td>Inventory: Author or Editor, and BlueIQ Inventory: Yes</td>
           </tr>
           <tr>
             <th scope="row">Delete an item</th>
@@ -488,7 +606,7 @@ export default function InventoryGuide() {
           <Faq q="Should I use Remove or Delete?">
             Remove, nearly always. It keeps a record of what happened to the item. Delete is for items added by mistake.
           </Faq>
-          <Faq q="I don't see Edit, Remove or Delete.">
+          <Faq q="I don't see the edit, remove or delete icons.">
             Your access is Reader, so you can look but not change. If only Delete is missing, you have Author access. Ask your
             BlueStep administrator if you need more.
           </Faq>
@@ -504,7 +622,15 @@ export default function InventoryGuide() {
             look on the client's own record.
           </Faq>
           <Faq q="Can I attach a photo of an item?">
-            Not on the inventory list. Use the description for color, size and condition.
+            Yes, one for each item. See <To id="photos">Add or see a photo</To>.
+          </Faq>
+          <Faq q="I don't see Add inventory with BlueIQ.">
+            Your role needs BlueIQ Inventory set to Yes, and Author or Editor access to Inventory. It also stays hidden until your
+            facility has item types.
+          </Faq>
+          <Faq q="BlueIQ says I've reached a limit.">
+            Your facility or your role has used its BlueIQ credits for now. You can still add items by hand. Ask your BlueStep
+            administrator about the limit.
           </Faq>
         </div>
       </Flow>
