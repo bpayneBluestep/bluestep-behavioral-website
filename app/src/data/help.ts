@@ -2,7 +2,7 @@
 // build its guide page, add its route in App.tsx under help/<slug>, then set
 // status to 'live' and fill in its topics (each anchor is a section id on that page).
 // Planned areas list the topics we expect to cover; they render as "Coming soon".
-import { Brain, ChartLineUp, Funnel, GraduationCap, Pill, Stethoscope, UsersThree, type Icon } from '@phosphor-icons/react'
+import { Backpack, Brain, ChartLineUp, Funnel, GraduationCap, Pill, Stethoscope, UsersThree, type Icon } from '@phosphor-icons/react'
 
 export interface HelpTopic {
   label: string
@@ -85,6 +85,27 @@ export const HELP_AREAS: HelpArea[] = [
       { label: 'Put medications on hold', anchor: 'hold', audience: 'Nurse' },
       { label: "Look back at a client's MAR", anchor: 'mar' },
       { label: 'Who can do what', anchor: 'who' },
+    ],
+  },
+  {
+    slug: 'inventory',
+    name: 'Client inventory',
+    icon: Backpack,
+    blurb: "Keep track of each client's belongings, from arrival to what goes home.",
+    status: 'live',
+    topics: [
+      { label: 'Where inventory lives', anchor: 'start' },
+      { label: 'Add an item', anchor: 'add', audience: 'Direct care staff' },
+      { label: 'Change an item', anchor: 'edit', audience: 'Direct care staff' },
+      { label: 'Remove an item', anchor: 'remove', audience: 'Direct care staff' },
+      { label: 'See removed items and put one back', anchor: 'put-back' },
+      { label: "Search every client's items", anchor: 'all' },
+      { label: 'Delete a mistake', anchor: 'delete' },
+      { label: 'Print or export the list', anchor: 'print' },
+      { label: 'Item types', anchor: 'types', audience: 'BlueStep administrator' },
+      { label: 'Give staff access', anchor: 'access', audience: 'BlueStep administrator' },
+      { label: 'Who can do what', anchor: 'who' },
+      { label: 'Common questions', anchor: 'faq' },
     ],
   },
   {

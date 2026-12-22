@@ -14,6 +14,7 @@ import SlateFirstBuilds from './pages/SlateFirstBuilds'
 import AcademicsGuide from './pages/AcademicsGuide'
 import UsersGuide from './pages/UsersGuide'
 import MedicalGuide from './pages/MedicalGuide'
+import InventoryGuide from './pages/InventoryGuide'
 import UpdatesGuide from './pages/UpdatesGuide'
 import Help from './pages/Help'
 import Pricing from './pages/Pricing'
@@ -77,6 +78,7 @@ export default function App() {
         <Route path="help/academics" element={<AcademicsGuide />} />
         <Route path="help/users" element={<UsersGuide />} />
         <Route path="help/medical" element={<MedicalGuide />} />
+        <Route path="help/inventory" element={<InventoryGuide />} />
         <Route path="help/updates" element={<UpdatesGuide />} />
         <Route path="pricing" element={<Pricing />} />
         <Route path="program-directory" element={<ProgramDirectory />} />
