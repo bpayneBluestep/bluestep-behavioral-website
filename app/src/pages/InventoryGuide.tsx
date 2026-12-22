@@ -381,11 +381,23 @@ export default function InventoryGuide() {
           <U>Add the 20 starter types</U>. You can change them afterwards.
         </p>
         <Shot
+          src="settings-card"
+          w={992}
+          h={154}
+          alt="The bottom of the General tab in Settings, with the Inventory Item Types card"
+          caption="Settings → General. Inventory Item Types is near the bottom."
+        />
+        <NSteps>
+          <NStep n={1}>
+            Click <U>Settings</U> in the top menu, then <U>Inventory Item Types</U> on the <U>General</U> tab.
+          </NStep>
+        </NSteps>
+        <Shot
           src="types"
           w={1170}
           h={310}
           alt="The Setup: Inventory Item Types list with New Entry and edit buttons"
-          caption="Setup: Inventory Item Types. Your BlueStep contact can give you the link to this page."
+          caption="Your facility's item types."
         />
         <NSteps>
           <NStep n={1}>
@@ -481,7 +493,7 @@ export default function InventoryGuide() {
             BlueStep administrator if you need more.
           </Faq>
           <Faq q="It says this facility has no item types yet.">
-            An administrator needs to add them before anyone can add items. See Item types in this guide.
+            An administrator needs to add them before anyone can add items, in Settings → General → Inventory Item Types.
           </Faq>
           <Faq q="What happens to the inventory when a client is discharged?">
             Nothing changes by itself. The list stays on their record. Remove items as they go home so it stays accurate. A
